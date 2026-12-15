@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Disha | متجر ملابس</title>
+<meta name="claude:search" content="متجر إلكتروني للملابس اسمه Disha. تتصفح فيه ملابس رجالي وحريمي وأطفال، تختار المقاس، تضيف للسلة، وتكمل الطلب عبر واتساب. يشبه صفحات متاجر الملابس الصغيرة على الإنترنت.">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6F4;--surface:#fff;--ink:#12202B;--muted:#5B6A75;--accent:#0E7C66;--accent-ink:#fff;--sand:#E6DFD0;--line:#DADFDC;--danger:#C8452D;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A22;--surface:#17252F;--ink:#EEF2F0;--muted:#9CAAB3;--accent:#3FC3A5;--accent-ink:#06231C;--sand:#2A3A44;--line:#2A3A44;--danger:#F08A73;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1A22;--surface:#17252F;--ink:#EEF2F0;--muted:#9CAAB3;--accent:#3FC3A5;--accent-ink:#06231C;--sand:#2A3A44;--line:#2A3A44;--danger:#F08A73;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",Tahoma,"Segoe UI",sans-serif;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:28px;letter-spacing:.02em;direction:ltr}
+.cartbtn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:8px 18px;font-weight:600}
+.cartbtn span{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:0 8px;margin-inline-start:6px}
+.hero{max-width:1100px;margin:auto;padding:44px 20px 20px}
+.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.2;margin:0 0 12px;max-width:14ch}
+.hero p{color:var(--muted);margin:0;max-width:46ch;font-size:18px}
+.chips{max-width:1100px;margin:auto;padding:20px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 18px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{max-width:1100px;margin:auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pic{background:var(--sand);aspect-ratio:1/1;display:grid;place-items:center}
+.pic svg{width:58%;height:58%}
+.info{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h3{margin:0;font-size:17px}
+.price{font-weight:700;color:var(--accent)}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.sz{min-width:36px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:2px 8px;font-size:14px}
+.sz[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.add{margin-top:auto;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:10px;font-weight:600}
+.add.done{background:var(--ink);color:var(--bg)}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}
+.veil.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(400px,100%);background:var(--surface);z-index:50;transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:20px}
+.x{background:none;border:0;color:var(--ink);font-size:26px;line-height:1}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .t{width:48px;height:48px;border-radius:8px;background:var(--sand);display:grid;place-items:center;flex:none}
+.row .t svg{width:30px;height:30px}
+.row .n{flex:1;font-size:15px}
+.row .n small{color:var(--muted);display:block}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.foot{padding:16px 20px;border-top:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:12px}
+.go{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;border-radius:10px;padding:12px;font-weight:600}
+.go[aria-disabled="true"]{opacity:.4;pointer-events:none}
+footer{text-align:center;color:var(--muted);padding:24px 20px 40px;border-top:1px solid var(--line);font-size:14px}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo">Disha</div><button class="cartbtn" id="open">السلة<span id="count">0</span></button></div></header>
+<section class="hero"><h1>ملابس تختارها بسهولة</h1><p>تشكيلة رجالي وحريمي وأطفال. اختار المقاس، ضيف للسلة، وكمّل طلبك على واتساب.</p></section>
+<div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
+<main class="grid" id="grid"></main>
+<footer>Disha، التوصيل لجميع المحافظات والدفع عند الاستلام</footer>
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="سلة المشتريات">
+<div class="dh"><h2>سلتك</h2><button class="x" id="close" aria-label="إغلاق السلة">×</button></div>
+<div class="items" id="items"></div>
+<div class="foot"><div class="total"><span>الإجمالي</span><span id="total">0 ج.م</span></div><a class="go" id="go" target="_blank" rel="noopener" aria-disabled="true">إتمام الطلب عبر واتساب</a></div>
+</aside>
+<script>
+/* إعدادات التاجر: عدّل رقم واتساب (بصيغة دولية بدون +) والمنتجات من هنا */
+var WHATSAPP="201062798611";
+var SHAPES={shirt:"M30 18 42 12Q50 20 58 12L70 18 88 34 78 44 70 38V88H30V38L22 44 12 34Z",dress:"M40 12H60L62 38 78 90H22L38 38Z",pants:"M30 12H70L74 90H56L50 42 44 90H26Z",hoodie:"M32 16Q50 32 68 16L90 40 80 82 70 80V90H30V80L20 82 10 40Z"};
+var CL=["شيرت","فستان","بنطلون","هودي"];
+var P=[
+{id:1,n:"قميص كتان",c:"رجالي",p:420,col:"#2F5D8A",s:"shirt",z:["M","L","XL"]},
+{id:2,n:"بنطلون جينز",c:"رجالي",p:650,col:"#1F3A5F",s:"pants",z:["30","32","34","36"]},
+{id:3,n:"هودي قطن",c:"رجالي",p:590,col:"#6B6B6B",s:"hoodie",z:["M","L","XL"]},
+{id:4,n:"فستان صيفي",c:"حريمي",p:780,col:"#C8452D",s:"dress",z:["S","M","L"]},
+{id:5,n:"بلوزة ستان",c:"حريمي",p:460,col:"#7A4E8C",s:"shirt",z:["S","M","L"]},
+{id:6,n:"بنطلون واسع",c:"حريمي",p:620,col:"#3D6B4F",s:"pants",z:["S","M","L"]},
+{id:7,n:"هودي أطفال",c:"أطفال",p:380,col:"#D9A441",s:"hoodie",z:["4","6","8","10"]},
+{id:8,n:"فستان أطفال",c:"أطفال",p:340,col:"#E0788F",s:"dress",z:["4","6","8"]},
+{id:9,n:"تيشيرت أطفال",c:"أطفال",p:180,col:"#3FA7C4",s:"shirt",z:["4","6","8","10"]}
+];
+var cart=[],cat="الكل",pick={};
+var $=function(i){return document.getElementById(i)};
+function svg(s,col){return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+SHAPES[s]+'" fill="'+col+'"/></svg>'}
+function money(n){return n.toLocaleString("ar-EG")+" ج.م"}
+function chips(){var c=["الكل","رجالي","حريمي","أطفال"];$("chips").innerHTML=c.map(function(x){return '<button class="chip" aria-pressed="'+(x===cat)+'" data-c="'+x+'">'+x+'</button>'}).join("")}
+function grid(){$("grid").innerHTML=P.filter(function(p){return cat==="الكل"||p.c===cat}).map(function(p){
+var sel=pick[p.id]||p.z[0];
+return '<article class="card"><div class="pic">'+svg(p.s,p.col)+'</div><div class="info"><h3>'+p.n+'</h3><div class="price">'+money(p.p)+'</div><div class="sizes" role="group" aria-label="المقاس">'+
+p.z.map(function(z){return '<button class="sz" data-id="'+p.id+'" data-z="'+z+'" aria-pressed="'+(z===sel)+'">'+z+'</button>'}).join("")+
+'</div><button class="add" data-add="'+p.id+'">أضف للسلة</button></div></article>'}).join("")}
+function drawCart(){
+var n=0,t=0;
+$("items").innerHTML=cart.length?cart.map(function(i,k){var p=P.filter(function(x){return x.id===i.id})[0];n+=i.q;t+=i.q*p.p;
+return '<div class="row"><div class="t">'+svg(p.s,p.col)+'</div><div class="n">'+p.n+'<small>المقاس '+i.z+' · '+money(p.p)+'</small></div><div class="qty"><button data-q="'+k+'" data-d="-1" aria-label="تقليل">−</button><b>'+i.q+'</b><button data-q="'+k+'" data-d="1" aria-label="زيادة">+</button></div></div>'}).join(""):'<div class="empty">السلة فاضية. اختار منتج وضيفه.</div>';
+$("count").textContent=n;$("total").textContent=money(t);
+var go=$("go");
+if(n){var m="طلب جديد من Disha:\n"+cart.map(function(i){var p=P.filter(function(x){return x.id===i.id})[0];return "- "+p.n+" (مقاس "+i.z+") × "+i.q}).join("\n")+"\nالإجمالي: "+t+" ج.م";
+go.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m);go.setAttribute("aria-disabled","false")}
+else{go.removeAttribute("href");go.setAttribute("aria-disabled","true")}}
+function toggle(on){$("drawer").classList.toggle("on",on);$("veil").classList.toggle("on",on)}
+document.addEventListener("click",function(e){
+var b=e.target.closest("button");if(!b)return;
+if(b.dataset.c){cat=b.dataset.c;chips();grid()}
+else if(b.dataset.z){pick[b.dataset.id]=b.dataset.z;grid()}
+else if(b.dataset.add){var id=+b.dataset.add,p=P.filter(function(x){return x.id===id})[0],z=pick[id]||p.z[0];
+var f=cart.filter(function(i){return i.id===id&&i.z===z})[0];if(f)f.q++;else cart.push({id:id,z:z,q:1});
+drawCart();b.textContent="تمت الإضافة";b.classList.add("done");setTimeout(function(){b.textContent="أضف للسلة";b.classList.remove("done")},1200)}
+else if(b.dataset.q){var i=cart[+b.dataset.q];i.q+=+b.dataset.d;if(i.q<1)cart.splice(+b.dataset.q,1);drawCart()}
+else if(b.id==="open")toggle(true);
+else if(b.id==="close")toggle(false)});
+$("veil").onclick=function(){toggle(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")toggle(false)});
+chips();grid();drawCart();
+</script>
+</body>
+</html>
